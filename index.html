@@ -339,14 +339,15 @@ async function intentar(valor, recordado){
     }
   }finally{ entrar.disabled = false; }
 }
-lock.addEventListener("submit", e=>{ e.preventDefault(); if (clave.value.trim()) intentar(clave.value, false); });
+lock.addEventListener("submit", e=>{ e.preventDefault(); const v = clave.value.replace(/\D/g, ""); if (v) intentar(v, false); });
 door.addEventListener("click", ()=>{ if (MENSAJES) abrirPuerta(); else clave.focus(); });
 
 if (!window.crypto || !crypto.subtle){
   pista.textContent = "Abre este link en Chrome o Safari actualizados.";
 } else {
+  // Si ya entró antes con la clave correcta, entra sola; si la clave guardada ya no sirve, se borra.
   const guardada = leer("fiorella-clave", null);
-  if (guardada) { clave.value = guardada; }
+  if (guardada) intentar(String(guardada), true);
 }
 </script>
 </body>
